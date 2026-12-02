@@ -843,11 +843,11 @@
       <div>
         <div class="hero-eyebrow"><span class="dot"></span>Tri ân CBNV Bibica</div>
         <h2 class="hero-title">Quà Công Nghệ <em>dành riêng cho bạn</em></h2>
-        <p class="hero-sub">Hơn 1.000 sản phẩm chính hãng chia 7 danh mục &middot; Chọn như mua hàng online, gửi nhanh về IT</p>
+        <p class="hero-sub">Danh mục sản phẩm chọn lọc chia theo nhóm rõ ràng &middot; Chọn như mua hàng online, gửi nhanh về IT</p>
         <div class="hero-stats">
           <div class="hero-stat"><strong data-count="0" id="statProducts">0</strong><span>sản phẩm</span></div>
           <div class="hero-stat"><strong data-count="0" id="statCats">0</strong><span>danh mục</span></div>
-          <div class="hero-stat"><strong id="statDisc">0%</strong><span>giảm tối đa</span></div>
+          <div class="hero-stat"><strong data-count="0" id="statBrands">0</strong><span>thương hiệu</span></div>
         </div>
       </div>
       <div class="hero-actions">
@@ -864,23 +864,23 @@
   <section class="collections-bar" aria-label="Bộ sưu tập gợi ý">
     <button class="col-card" data-col="desk" type="button">
       <div class="col-ico" style="background:#eef2ff;color:#4338ca;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-      <div class="col-txt"><strong>Góc làm việc Pro</strong><span>Màn hình, phím, chuột</span></div>
+      <div class="col-txt"><strong>Góc làm việc Pro</strong><span>Màn hình, bàn, ghế, phụ kiện</span></div>
     </button>
     <button class="col-card" data-col="portable" type="button">
       <div class="col-ico" style="background:#eff6ff;color:#1d4ed8;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><line x1="2" y1="17" x2="22" y2="17"/></svg></div>
-      <div class="col-txt"><strong>Gọn nhẹ di chuyển</strong><span>Laptop mỏng, iPad, Air</span></div>
+      <div class="col-txt"><strong>Gọn nhẹ di chuyển</strong><span>Laptop, máy tính bảng</span></div>
     </button>
     <button class="col-card" data-col="health" type="button">
       <div class="col-ico" style="background:#ecfdf5;color:#047857;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><polyline points="12 9 12 12 14 14"/></svg></div>
-      <div class="col-txt"><strong>Sống khỏe &amp; Thể thao</strong><span>Đồng hồ thông minh</span></div>
+      <div class="col-txt"><strong>Sống khỏe &amp; Thể thao</strong><span>Đồng hồ, xe đạp thể thao</span></div>
     </button>
     <button class="col-card" data-col="audio" type="button">
       <div class="col-ico" style="background:#faf5ff;color:#7e22ce;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
-      <div class="col-txt"><strong>Âm thanh &amp; Chill</strong><span>Tai nghe, loa Bluetooth</span></div>
+      <div class="col-txt"><strong>Âm thanh &amp; Chill</strong><span>Tai nghe không dây</span></div>
     </button>
-    <button class="col-card" data-col="hotdeal" type="button">
-      <div class="col-ico" style="background:#fef2f2;color:#d70018;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></div>
-      <div class="col-txt"><strong>Giảm sâu &gt; 30%</strong><span>Ưu đãi tốt nhất hôm nay</span></div>
+    <button class="col-card" data-col="aiwork" type="button">
+      <div class="col-ico" style="background:#fef2f2;color:#d70018;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.6 7.5 20 9 13.6 4 10l6.1-1.2z"/></svg></div>
+      <div class="col-txt"><strong>AI &amp; Phần mềm</strong><span>Gói AI, Zalo Business</span></div>
     </button>
   </section>
 
@@ -978,9 +978,8 @@
           <select id="sortSelect" aria-label="Sắp xếp">
             <option value="price_desc" selected>Sắp xếp: Giá Cao đến Thấp</option>
             <option value="price_asc">Giá: Thấp đến Cao</option>
-            <option value="discount_desc">Giảm giá nhiều nhất</option>
             <option value="name_asc">Tên: A - Z</option>
-            <option value="default">Mặc định</option>
+            <option value="default">Mặc định (STT)</option>
           </select>
           <div class="seg" role="group" aria-label="Kiểu hiển thị">
             <button id="viewGrid" class="active" type="button" title="Dạng thẻ" aria-label="Dạng thẻ" aria-pressed="true">
@@ -1243,7 +1242,7 @@
         <div id="wizardThinking" class="ai-thinking">
           <div class="ai-orb"></div>
           <div style="font-weight:700;">AI đang phân tích nhu cầu của bạn<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
-          <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">Đang so khớp hơn 1.000 sản phẩm</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">Đang so khớp danh sách sản phẩm</div>
         </div>
         <div id="wizardResultWrap" hidden>
           <div id="wizardProfileBox" class="profile-box"></div>
@@ -1320,32 +1319,47 @@
       const ytReviewUrl = (name) => "https://www.youtube.com/results?search_query=" + encodeURIComponent("review " + String(name || "").split("|")[0].trim());
       const thumbUrl = (t, size) => (t ? `https://cdn2.cellphones.com.vn/insecure/rs:fill:${size}:${size}/q:90/plain/https://cellphones.com.vn/media/catalog/product${t}` : "");
 
-      // [id, name, category, brand, sku, list_price, sale_price, discount_pct, url, thumb]
+      // [id, name, category, brand, sku, list_price, sale_price, discount_pct, url, thumb, colors, status, note]
       const products = raw.map((r) => ({
         id: Number(r[0]), name: String(r[1] || ""), category: String(r[2] || ""), brand: String(r[3] || ""), sku: String(r[4] || ""),
         listPrice: Number(r[5]) || 0, salePrice: Number(r[6]) || 0, discountPct: Number(r[7]) || 0, url: String(r[8] || ""), thumb: r[9] || "",
-        searchKey: stripAccents(r[1] + " " + r[2] + " " + r[3] + " " + r[4] + " " + r[0]),
+        colors: String(r[10] || ""), status: String(r[11] || ""), note: String(r[12] || ""),
+        searchKey: stripAccents([r[1], r[2], r[3], r[4], r[0], r[10], r[11]].join(" ")),
       }));
       const byId = new Map(products.map((p) => [p.id, p]));
 
       const CAT_STYLE = {
-        "Điện thoại": ["#eff6ff", "#1d4ed8"],
-        "Laptop / MacBook": ["#eef2ff", "#4338ca"],
-        "Âm thanh (Tai nghe & Loa)": ["#faf5ff", "#7e22ce"],
-        "Đồng hồ thông minh": ["#ecfdf5", "#047857"],
-        "PC, Màn hình & Linh kiện": ["#f1f5f9", "#334155"],
-        "Phụ kiện & Thiết bị mạng": ["#fffbeb", "#b45309"],
-        "Máy tính bảng": ["#fff1f2", "#be123c"],
+        "ĐIỆN THOẠI": ["#eff6ff", "#1d4ed8"],
+        "LAPTOP": ["#eef2ff", "#4338ca"],
+        "TAI NGHE": ["#faf5ff", "#7e22ce"],
+        "ĐỒNG HỒ THÔNG MINH": ["#ecfdf5", "#047857"],
+        "MÀN HÌNH": ["#f1f5f9", "#334155"],
+        "PHỤ KIỆN": ["#fffbeb", "#b45309"],
+        "MÁY TÍNH BẢNG": ["#fff1f2", "#be123c"],
+        "BÀN LÀM VIỆC": ["#f0fdf4", "#15803d"],
+        "GHẾ CÔNG THÁI HỌC": ["#fefce8", "#a16207"],
+        "GÓI AI PHỤC VỤ CÔNG VIỆC": ["#fdf2f8", "#be185d"],
+        "GÓI DỊCH VỤ ZALO": ["#ecfeff", "#0e7490"],
+        "XE ĐẠP": ["#f0f9ff", "#0369a1"],
+        "PIN IPHONE": ["#fff7ed", "#c2410c"],
+        "PIN LAPTOP SURFACE": ["#f5f3ff", "#6d28d9"],
       };
       const catBadgeStyle = (cat) => { const c = CAT_STYLE[cat]; return c ? `background:${c[0]};color:${c[1]};` : "background:var(--surface-2);color:var(--text-muted);"; };
       const CAT_ICON = {
-        "Điện thoại": '<rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/>',
-        "Laptop / MacBook": '<path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M2 20h20l-2-4H4z"/>',
-        "Âm thanh (Tai nghe & Loa)": '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-7h3zM3 19a2 2 0 0 0 2 2h1v-7H3z"/>',
-        "Đồng hồ thông minh": '<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4"/>',
-        "PC, Màn hình & Linh kiện": '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
-        "Phụ kiện & Thiết bị mạng": '<path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.4 9a16 16 0 0 1 21.2 0"/><path d="M8.5 16.1a6 6 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
-        "Máy tính bảng": '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/>',
+        "ĐIỆN THOẠI": '<rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/>',
+        "LAPTOP": '<path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M2 20h20l-2-4H4z"/>',
+        "TAI NGHE": '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-7h3zM3 19a2 2 0 0 0 2 2h1v-7H3z"/>',
+        "ĐỒNG HỒ THÔNG MINH": '<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4"/>',
+        "MÀN HÌNH": '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+        "PHỤ KIỆN": '<path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.4 9a16 16 0 0 1 21.2 0"/><path d="M8.5 16.1a6 6 0 0 1 7 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
+        "MÁY TÍNH BẢNG": '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/>',
+        "BÀN LÀM VIỆC": '<path d="M3 9h18v3H3z"/><path d="M5 12v8M19 12v8"/>',
+        "GHẾ CÔNG THÁI HỌC": '<path d="M7 13V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8"/><path d="M5 13h14v3H5z"/><path d="M12 16v5M8 21h8"/>',
+        "GÓI AI PHỤC VỤ CÔNG VIỆC": '<path d="M12 3l1.9 5.8L20 10l-5 3.6L16.5 20 12 16.6 7.5 20 9 13.6 4 10l6.1-1.2z"/>',
+        "GÓI DỊCH VỤ ZALO": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+        "XE ĐẠP": '<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/>',
+        "PIN IPHONE": '<rect x="6" y="4" width="12" height="18" rx="2"/><line x1="10" y1="2" x2="14" y2="2"/><path d="M13 9l-2 4h3l-2 4"/>',
+        "PIN LAPTOP SURFACE": '<rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><path d="M11 10l-2 2h3l-2 2"/>',
       };
       const catIcon = (cat, size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CAT_ICON[cat] || '<path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/>'}</svg>`;
       const fallbackHTML = (p, size = 28) => `<div class="media-fallback"><span class="fb-ico" style="${catBadgeStyle(p.category)}">${catIcon(p.category, size)}</span><span>${p.brand && p.brand !== "Khác" ? esc(p.brand) : "Chính hãng"}</span></div>`;
@@ -1575,11 +1589,11 @@
           if (state.brand && p.brand !== state.brand) return false;
           if (minV !== null && p.salePrice < minV) return false;
           if (maxV !== null && p.salePrice > maxV) return false;
-          if (state.collection === "desk" && !["PC, Màn hình & Linh kiện", "Phụ kiện & Thiết bị mạng"].includes(p.category)) return false;
-          if (state.collection === "portable" && !p.searchKey.includes("air") && !["Laptop / MacBook", "Máy tính bảng"].includes(p.category)) return false;
-          if (state.collection === "health" && p.category !== "Đồng hồ thông minh") return false;
-          if (state.collection === "audio" && p.category !== "Âm thanh (Tai nghe & Loa)") return false;
-          if (state.collection === "hotdeal" && p.discountPct < 30) return false;
+          if (state.collection === "desk" && !["MÀN HÌNH", "PHỤ KIỆN", "BÀN LÀM VIỆC", "GHẾ CÔNG THÁI HỌC"].includes(p.category)) return false;
+          if (state.collection === "portable" && !p.searchKey.includes("air") && !["LAPTOP", "MÁY TÍNH BẢNG"].includes(p.category)) return false;
+          if (state.collection === "health" && !["ĐỒNG HỒ THÔNG MINH", "XE ĐẠP"].includes(p.category)) return false;
+          if (state.collection === "audio" && p.category !== "TAI NGHE") return false;
+          if (state.collection === "aiwork" && !["GÓI AI PHỤC VỤ CÔNG VIỆC", "GÓI DỊCH VỤ ZALO"].includes(p.category)) return false;
           if (toks.length && !toks.every((t) => p.searchKey.includes(t))) return false;
           return true;
         });
@@ -1590,7 +1604,7 @@
         return list;
       }
 
-      const COL_LABEL = { desk: "Góc làm việc Pro", portable: "Gọn nhẹ di chuyển", health: "Sống khỏe & Thể thao", audio: "Âm thanh & Chill", hotdeal: "Giảm sâu > 30%" };
+      const COL_LABEL = { desk: "Góc làm việc Pro", portable: "Gọn nhẹ di chuyển", health: "Sống khỏe & Thể thao", audio: "Âm thanh & Chill", aiwork: "AI & Phần mềm" };
       function renderActiveFilters() {
         const bar = $("activeFiltersBar");
         const chips = [];
@@ -1637,12 +1651,14 @@
               <h3 class="card-title" title="${esc(p.name)}" data-qv="${p.id}">${esc(p.name)}</h3>
               <div class="card-sub">
                 ${p.brand && p.brand !== "Khác" ? `<span class="brand-pill">${esc(p.brand)}</span>` : ""}
-                <span class="card-sku">ID: ${p.id}</span>
+                <span class="card-sku">STT: ${p.id}</span>
+                ${p.status && p.status !== "Mới" ? `<span class="brand-pill" style="background:#fdf2f8;color:#be185d;">${esc(p.status)}</span>` : ""}
               </div>
               <div class="price-row">
                 <span class="sale-price">${fmtVND(p.salePrice)}</span>
                 ${p.listPrice > p.salePrice ? `<span class="list-price">${fmtVND(p.listPrice)}</span><span class="save-tag">Giảm ${fmtVND(p.listPrice - p.salePrice)}</span>` : ""}
               </div>
+              ${p.colors ? `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(p.colors)}">Màu: ${esc(p.colors)}</div>` : ""}
               <div class="card-actions main">
                 <button class="btn btn-qv" type="button" data-qv="${p.id}">Xem chi tiết</button>
                 <button class="btn btn-primary" type="button" data-pick="${p.id}">Chọn quà này</button>
@@ -1832,13 +1848,33 @@
 
       /* ---------- Select modal ---------- */
       const COLORS = [["Đen", "#111827"], ["Trắng", "#ffffff"], ["Bạc", "#cbd5e1"], ["Xám", "#6b7280"], ["Xanh dương", "#2563eb"], ["Xanh lá", "#16a34a"], ["Hồng", "#f472b6"], ["Vàng", "#facc15"], ["Tím", "#8b5cf6"]];
+      const colorHex = (name) => {
+        const s = stripAccents(name);
+        if (s.includes("den")) return "#111827";
+        if (s.includes("trang")) return "#ffffff";
+        if (s.includes("bac") || s.includes("titan")) return "#cbd5e1";
+        if (s.includes("xam")) return "#6b7280";
+        if (s.includes("navy")) return "#1e3a8a";
+        if (s.includes("xanh la") || s.includes("ngoc") || s.includes("la")) return "#16a34a";
+        if (s.includes("xanh")) return "#2563eb";
+        if (s.includes("hong")) return "#f472b6";
+        if (s.includes("vang") || s.includes("gold") || s.includes("cam")) return "#facc15";
+        if (s.includes("tim")) return "#8b5cf6";
+        if (s.includes("do") || s.includes("nau")) return "#b91c1c";
+        return "#94a3b8";
+      };
+      const productColors = (p) => {
+        const list = String(p.colors || "").split(",").map((x) => x.trim()).filter(Boolean);
+        return list.length ? list.map((n) => [n, colorHex(n)]) : COLORS;
+      };
       const buildPayload = (p, qty, color) => {
         const q = clampQty(qty);
         const c = String(color || "").trim();
         const namePart = q > 1 ? `${p.name} (SL: ${q})` : p.name;
         const pricePart = q > 1 && p.salePrice > 0 ? `${fmtVND(p.salePrice)} (Tổng: ${fmtVND(p.salePrice * q)})` : fmtVND(p.salePrice);
         const colorSuffix = c ? ` | Màu: ${c}` : "";
-        return { q, c, pricePart, copyText: `[ID: ${p.id}] | SKU: ${p.sku} | ${namePart} | Giá: ${pricePart} | ${p.url}${colorSuffix}` };
+        const refPart = p.url || p.note.split("\n")[0] || "Theo danh mục Bibica";
+        return { q, c, pricePart, copyText: `[ID: ${p.id}] | SKU: ${p.sku} | ${namePart} | Giá: ${pricePart} | ${refPart}${colorSuffix}` };
       };
       function stepperHTML(id, val, sm) {
         return `<div class="stepper ${sm ? "sm" : ""}"><button type="button" data-step="-1" aria-label="Giảm">−</button><input id="${id}" type="number" inputmode="numeric" min="1" max="99" value="${val}" aria-label="Số lượng" /><button type="button" data-step="1" aria-label="Tăng">+</button></div>`;
@@ -1876,7 +1912,7 @@
               ${stepperHTML("pickQty", savedItem ? savedItem.qty : 1)}
             </div>
           </div>
-          <div class="color-chips">${COLORS.map(([n, hex]) => `<button type="button" class="color-chip ${curColor === n ? "active" : ""}" data-color="${n}"><i style="background:${hex}"></i>${n}</button>`).join("")}</div>
+          <div class="color-chips">${productColors(p).map(([n, hex]) => `<button type="button" class="color-chip ${curColor.toLowerCase() === n.toLowerCase() ? "active" : ""}" data-color="${esc(n)}"><i style="background:${hex}"></i>${esc(n)}</button>`).join("")}</div>
           <div class="total-line" id="pickTotalLine"><span>Tạm tính</span><strong id="pickTotal"></strong></div>
           <div class="summary-label">Nội dung sẽ được copy</div>
           <div class="summary-box" id="copyPayload"></div>`;
@@ -1951,10 +1987,11 @@
             <div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 ${p.brand && p.brand !== "Khác" ? `<span class="brand-pill">${esc(p.brand)}</span>` : ""}
+                ${p.status ? `<span class="brand-pill" style="background:${p.status === "Mới" ? "#ecfdf5;color:#047857" : "#fdf2f8;color:#be185d"};">${esc(p.status)}</span>` : ""}
                 ${p.discountPct > 0 ? `<span class="tag-disc">Giảm ${Math.round(p.discountPct)}%</span>` : ""}
               </div>
               <h3 id="qvTitle" class="qv-title">${esc(p.name)}</h3>
-              <div style="font-size:12px;color:var(--text-muted);">ID: ${p.id} &middot; SKU: ${esc(p.sku)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">STT: ${p.id} &middot; SKU: ${esc(p.sku)}</div>
               <div class="qv-price">
                 <div class="price-row">
                   <span class="sale-price">${fmtVND(p.salePrice)}</span>
@@ -1962,6 +1999,8 @@
                 </div>
                 ${p.listPrice > p.salePrice ? `<div style="margin-top:4px;"><span class="save-tag">Tiết kiệm ${fmtVND(p.listPrice - p.salePrice)}</span></div>` : ""}
               </div>
+              ${p.colors ? `<div style="font-size:12.5px;color:var(--text);margin-bottom:8px;"><strong>Màu sắc:</strong> ${esc(p.colors)}</div>` : ""}
+              ${p.note ? `<div class="summary-box" style="margin:0 0 10px;background:#fffbeb;border-color:#fde68a;color:#78350f;font-family:inherit;font-size:12px;max-height:110px;overflow:auto;white-space:pre-line;">${esc(p.note)}</div>` : ""}
               ${specs.length ? `<div class="qv-specs">${specs.map((s) => `<span class="spec-chip">${esc(s)}</span>`).join("")}</div>` : ""}
               <div class="modal-actions" style="margin-top:6px;">
                 <button id="qvPickBtn" class="btn btn-primary btn-lg btn-shine" type="button">Chọn quà này</button>
@@ -1972,13 +2011,11 @@
               </div>
               <div class="trust-list">
                 <div>✅ Hàng chính hãng</div>
-                <div>🏷️ Giá tham khảo CellphoneS</div>
+                <div>🏷️ Giá niêm yết tham khảo</div>
                 <div>🤝 IT khảo giá nhiều NCC</div>
                 <div>📋 Tự copy mã khi chọn</div>
               </div>
-              <div style="margin-top:12px;text-align:right;">
-                <a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--text-muted);text-decoration:underline;">Xem thêm tại trang gốc &nearr;</a>
-              </div>
+              ${p.url ? `<div style="margin-top:12px;text-align:right;"><a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--text-muted);text-decoration:underline;">Xem thêm tại trang gốc &nearr;</a></div>` : ""}
             </div>
           </div>`;
         const media = $("qvMedia");
@@ -2230,19 +2267,19 @@
       /* ---------- AI Gift Advisor ---------- */
       let wizState = { step: 1, role: "office", roleLabel: "", need: "work", needLabel: "", category: "ALL", min: "", max: "" };
       const ROLE_BOOST = {
-        office: { cats: ["Phụ kiện & Thiết bị mạng", "Laptop / MacBook", "PC, Màn hình & Linh kiện"], kw: ["bàn phím", "chuột", "văn phòng", "màn hình", "chống ồn", "hub"], reason: "Phù hợp dân văn phòng: gõ êm, tiện làm việc" },
-        sales: { cats: ["Điện thoại", "Âm thanh (Tai nghe & Loa)", "Laptop / MacBook"], kw: ["air", "không dây", "bluetooth", "chống ồn", "airpods", "galaxy", "iphone", "nhẹ"], reason: "Tối ưu cho người hay di chuyển & gặp khách" },
-        tech: { cats: ["PC, Màn hình & Linh kiện", "Laptop / MacBook", "Phụ kiện & Thiết bị mạng"], kw: ["cơ", "mx master", "pro", "oled", "ssd", "2k", "4k", "macbook", "thinkpad"], reason: "Cấu hình & độ chính xác cao cho kỹ thuật/IT" },
-        factory: { cats: ["Đồng hồ thông minh", "Âm thanh (Tai nghe & Loa)", "Điện thoại"], kw: ["garmin", "watch", "jbl", "bền", "pin", "thể thao", "loa"], reason: "Bền bỉ, tiện theo dõi thông báo & giải trí" },
-        manager: { cats: ["Laptop / MacBook", "Điện thoại", "Đồng hồ thông minh", "Máy tính bảng"], kw: ["pro", "ultra", "macbook", "ipad", "zenbook", "dragonfly", "watch", "marshall"], reason: "Sang trọng, gọn nhẹ, xử lý công việc nhanh" },
-        personal: { cats: ["Âm thanh (Tai nghe & Loa)", "Đồng hồ thông minh", "Máy tính bảng"], kw: ["loa", "tai nghe", "ipad", "tab", "watch", "marshall", "sony", "jbl"], reason: "Giải trí & tiện ích tuyệt vời cho gia đình" },
+        office: { cats: ["PHỤ KIỆN", "BÀN LÀM VIỆC", "GHẾ CÔNG THÁI HỌC", "MÀN HÌNH", "LAPTOP", "GÓI AI PHỤC VỤ CÔNG VIỆC"], kw: ["bàn", "ghế", "màn hình", "bút", "sạc", "ai", "copilot", "chatgpt"], reason: "Phù hợp dân văn phòng: tối ưu góc làm việc & hiệu suất" },
+        sales: { cats: ["ĐIỆN THOẠI", "TAI NGHE", "LAPTOP", "GÓI DỊCH VỤ ZALO"], kw: ["air", "5g", "zalo", "galaxy", "iphone", "airpods", "pin", "sạc"], reason: "Tối ưu cho người hay di chuyển & gặp khách" },
+        tech: { cats: ["MÀN HÌNH", "LAPTOP", "PHỤ KIỆN", "BÀN LÀM VIỆC", "GHẾ CÔNG THÁI HỌC", "GÓI AI PHỤC VỤ CÔNG VIỆC"], kw: ["pro", "thinkpad", "surface", "dell", "2k", "4k", "ssd", "copilot", "ai"], reason: "Cấu hình & tiện ích cao cho kỹ thuật/IT" },
+        factory: { cats: ["ĐỒNG HỒ THÔNG MINH", "ĐIỆN THOẠI", "TAI NGHE", "XE ĐẠP"], kw: ["garmin", "watch", "5g", "pin", "thể thao", "xe đạp"], reason: "Bền bỉ, tiện theo dõi thông báo & rèn luyện" },
+        manager: { cats: ["LAPTOP", "ĐIỆN THOẠI", "ĐỒNG HỒ THÔNG MINH", "MÁY TÍNH BẢNG"], kw: ["pro", "ultra", "macbook", "ipad", "zenbook", "surface", "watch"], reason: "Sang trọng, gọn nhẹ, xử lý công việc nhanh" },
+        personal: { cats: ["TAI NGHE", "ĐỒNG HỒ THÔNG MINH", "MÁY TÍNH BẢNG", "XE ĐẠP"], kw: ["airpods", "tai nghe", "ipad", "tab", "watch", "xe đạp"], reason: "Giải trí & tiện ích tuyệt vời cho gia đình" },
       };
       const NEED_BOOST = {
-        work: { kw: ["bàn phím", "chuột", "màn hình", "chống ồn", "laptop", "macbook", "thinkpad", "pro"], reason: "Hỗ trợ làm việc & họp online mượt mà" },
-        entertainment: { kw: ["loa", "tai nghe", "marshall", "jbl", "sony", "oled", "ipad", "gaming"], reason: "Trải nghiệm âm thanh & giải trí đỉnh cao" },
-        health: { kw: ["đồng hồ", "watch", "garmin", "coros", "band", "thể thao", "open"], reason: "Theo dõi sức khỏe, nhịp tim & vận động" },
-        portable: { kw: ["air", "mini", "di động", "không dây", "bluetooth", "tai nghe", "13 inch", "14 inch"], reason: "Gọn nhẹ, dễ mang theo mọi lúc mọi nơi" },
-        desk: { kw: ["màn hình", "bàn phím", "chuột", "hub", "loa vi tính", "logitech", "dell", "proart"], reason: "Nâng cấp góc bàn làm việc chuyên nghiệp" },
+        work: { kw: ["laptop", "macbook", "màn hình", "bàn", "ghế", "ai", "copilot", "chatgpt", "zalo", "pro"], reason: "Hỗ trợ làm việc & xử lý công việc hiệu quả" },
+        entertainment: { kw: ["tai nghe", "airpods", "ipad", "tab", "điện thoại", "galaxy", "iphone"], reason: "Trải nghiệm âm thanh & giải trí mượt mà" },
+        health: { kw: ["đồng hồ", "watch", "garmin", "xe đạp", "thể thao"], reason: "Theo dõi sức khỏe, nhịp tim & vận động" },
+        portable: { kw: ["air", "mini", "ipad", "tab", "sạc", "pin", "tai nghe"], reason: "Gọn nhẹ, dễ mang theo mọi lúc mọi nơi" },
+        desk: { kw: ["màn hình", "bàn", "ghế", "công thái học", "hyperwork", "vseat", "dell", "asus"], reason: "Nâng cấp góc bàn làm việc chuyên nghiệp" },
       };
       const kwCache = {};
       const normKw = (k) => kwCache[k] || (kwCache[k] = stripAccents(k));
@@ -2475,7 +2512,6 @@
           const isSame = state.collection === col;
           setCollection(isSame ? "" : col);
           state.category = "ALL";
-          if (col === "hotdeal" && !isSame) { state.sort = "discount_desc"; el.sortSelect.value = "discount_desc"; }
           state.limit = PAGE;
           renderCategories();
           render(true);
@@ -2545,10 +2581,9 @@
         };
         requestAnimationFrame(step);
       }
-      const maxDisc = products.reduce((m, p) => Math.max(m, p.salePrice > 0 ? Math.round(p.discountPct) : 0), 0);
       countUp($("statProducts"), products.length);
       countUp($("statCats"), sortedCats.length);
-      countUp($("statDisc"), maxDisc, "%");
+      countUp($("statBrands"), brands.size);
 
       /* ---------- Init ---------- */
       renderCategories();
