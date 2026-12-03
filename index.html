@@ -1318,7 +1318,7 @@
       const fmtVND = (n) => (n > 0 ? Number(n).toLocaleString("vi-VN") + "đ" : "Liên hệ");
       const clampQty = (v) => Math.max(1, Math.min(99, Math.round(Number(v)) || 1));
       const ytReviewUrl = (name) => "https://www.youtube.com/results?search_query=" + encodeURIComponent("review " + String(name || "").split("|")[0].trim());
-      const thumbUrl = (t, size) => (t ? `https://cdn2.cellphones.com.vn/insecure/rs:fill:${size}:${size}/q:90/plain/https://cellphones.com.vn/media/catalog/product${t}` : "");
+      const thumbUrl = (t, size) => (!t ? "" : /^https?:\/\//i.test(t) ? t : `https://cdn2.cellphones.com.vn/insecure/rs:fill:${size}:${size}/q:90/plain/https://cellphones.com.vn/media/catalog/product${t}`);
 
       // [id, name, category, brand, sku, list_price, sale_price, discount_pct, url, thumb, colors, status, note]
       const products = raw.map((r) => ({
