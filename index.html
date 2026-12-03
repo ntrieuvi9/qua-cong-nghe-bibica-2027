@@ -469,6 +469,7 @@
     .qv-price { margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #fff1f2, #fffbeb); border: 1px solid #fecdd3; }
     .qv-price .sale-price { font-size: 24px; }
     .qv-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .qv-source-btn { min-height: 46px; font-size: 14.5px; font-weight: 700; border-width: 1.5px; }
     .trust-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; font-size: 12px; color: #334155; }
     .trust-list div { display: flex; gap: 6px; align-items: center; background: var(--surface-2); border-radius: 10px; padding: 7px 9px; }
 
@@ -715,6 +716,7 @@
       .letter-backdrop.open .modal { animation: modalIn .4s var(--ease); }
       .qv-grid { grid-template-columns: 1fr; gap: 14px; }
       .qv-media { aspect-ratio: auto; height: 230px; }
+      .qv-source-btn { min-height: 54px; padding: 15px 18px; font-size: 16px; border-radius: 14px; }
       .letter-paper { padding: 20px 17px; }
       .letter-greeting { font-size: 19px; }
       .letter-content { font-size: 14px; line-height: 1.7; }
@@ -2009,7 +2011,7 @@
                   <button id="qvSaveBtn" class="btn ${saved ? "in-cart" : ""}" type="button">${saved ? "✓ Trong giỏ hàng" : "+ Thêm vào giỏ"}</button>
                   <a class="btn" href="${ytReviewUrl(p.name)}" target="_blank" rel="noopener">${ytIconSvg} Video Review</a>
                 </div>
-                ${p.url ? `<a class="btn btn-soft-blue btn-block" style="min-height:44px;font-size:13.5px;" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Xem thêm tại trang gốc</a>` : ""}
+                ${p.url ? `<a class="btn btn-soft-blue btn-lg btn-block qv-source-btn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Xem thêm tại trang gốc</a>` : ""}
               </div>
               <div class="trust-list">
                 <div>✅ Hàng chính hãng</div>
