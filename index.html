@@ -1455,6 +1455,11 @@
       const closeTimers = {};
       const dismissHandlers = {};
       let lastFocus = null;
+      function pushUiHistory() {
+        try {
+          if (!history.state || !history.state.uiLayer) history.pushState({ uiLayer: true }, "");
+        } catch (e) {}
+      }
       function lockScroll() {
         if (document.body.classList.contains("scroll-locked")) return;
         const sw = window.innerWidth - document.documentElement.clientWidth;
@@ -1476,6 +1481,7 @@
         const idx = modalStack.indexOf(id);
         if (idx >= 0) modalStack.splice(idx, 1);
         modalStack.push(id);
+        pushUiHistory();
         lockScroll();
         const box = m.querySelector(".modal");
         if (box) box.scrollTop = 0;
@@ -1505,6 +1511,20 @@
         m.addEventListener("mousedown", (e) => { m._downOnBackdrop = e.target === m; });
         m.addEventListener("click", (e) => { if (e.target === m && m._downOnBackdrop) dismiss(m.id); });
         m.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dismiss(m.id)));
+      });
+      window.addEventListener("popstate", () => {
+        if (modalStack.length) {
+          const top = modalStack[modalStack.length - 1];
+          if (top === "wizardModal" && typeof wizState !== "undefined" && wizState.step > 1) {
+            showWizardStep(wizState.step - 1);
+            pushUiHistory();
+            return;
+          }
+          dismiss(top);
+          if (modalStack.length) pushUiHistory();
+          return;
+        }
+        if ($("sidebar").classList.contains("open")) closeSidebar();
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
@@ -1720,6 +1740,13 @@
       }
 
       function render(reset) {
+        try {
+          safeSession.set("cps_catalog_state", JSON.stringify({
+            query: state.query, category: state.category, brand: state.brand,
+            minPrice: state.minPrice, maxPrice: state.maxPrice, collection: state.collection,
+            hideZero: state.hideZero, sort: state.sort, view: state.view,
+          }));
+        } catch (e) {}
         renderActiveFilters();
         currentList = getFiltered();
         animateCount(el.resultCount, currentList.length);
@@ -1916,6 +1943,9 @@
             </div>
           </div>
           <div class="color-chips">${productColors(p).map(([n, hex]) => `<button type="button" class="color-chip ${curColor.toLowerCase() === n.toLowerCase() ? "active" : ""}" data-color="${esc(n)}"><i style="background:${hex}"></i>${esc(n)}</button>`).join("")}</div>
+          <div class="modal-note" style="margin-top:8px;">
+            <strong>Ghi chú:</strong> Anh/chị vui lòng xem sản phẩm trực tiếp trong link để chọn màu sắc chính xác.${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">Xem link sản phẩm &nearr;</a>` : ""}
+          </div>
           <div class="total-line" id="pickTotalLine"><span>Tạm tính</span><strong id="pickTotal"></strong></div>
           <div class="summary-label">Nội dung sẽ được copy</div>
           <div class="summary-box" id="copyPayload"></div>`;
@@ -2241,10 +2271,10 @@
       $("envelopeClosed").onclick = revealLetter;
       $("unsealBtn").onclick = (e) => { e.stopPropagation(); revealLetter(); };
       const continueFromLetter = () => {
-        safeSession.set("cps_letter_seen", "1");
+        safeStorage.set("cps_letter_seen", "1");
         closeModal("letterModal");
         $("confettiCanvas").style.display = "none";
-        openModal("askWizardModal");
+        if (!safeStorage.get("cps_guide_seen", "")) openModal("askWizardModal");
       };
       $("openLetterBtn").onclick = continueFromLetter;
       dismissHandlers.letterModal = () => {
@@ -2260,7 +2290,7 @@
       dismissHandlers.askWizardModal = answerNo;
 
       /* ---------- Guide ---------- */
-      const dismissGuide = () => { safeSession.set("cps_guide_seen", "1"); closeModal("guideModal"); };
+      const dismissGuide = () => { safeStorage.set("cps_guide_seen", "1"); closeModal("guideModal"); };
       dismissHandlers.guideModal = dismissGuide;
       $("ackGuideBtn").onclick = dismissGuide;
       const openGuide = () => openModal("guideModal");
@@ -2424,7 +2454,7 @@
       function closeWizardAndMaybeGuide() {
         clearTimeout(wizTimer);
         closeModal("wizardModal");
-        if (!safeSession.get("cps_guide_seen", "")) openModal("guideModal");
+        if (!safeStorage.get("cps_guide_seen", "")) openModal("guideModal");
       }
       dismissHandlers.wizardModal = closeWizardAndMaybeGuide;
       $("skipWizardBtn").onclick = closeWizardAndMaybeGuide;
@@ -2534,6 +2564,7 @@
       function openSidebar() {
         el.sidebar.classList.add("open");
         $("sidebarBackdrop").classList.add("open");
+        pushUiHistory();
         lockScroll();
       }
       function closeSidebar() {
@@ -2589,13 +2620,51 @@
       countUp($("statBrands"), brands.size);
 
       /* ---------- Init ---------- */
+      try {
+        const saved = JSON.parse(safeSession.get("cps_catalog_state", "null"));
+        if (saved && typeof saved === "object") {
+          if (typeof saved.query === "string") setQuery(saved.query);
+          if (typeof saved.category === "string") state.category = saved.category;
+          if (typeof saved.brand === "string") { state.brand = saved.brand; el.brandSelect.value = saved.brand; }
+          if (saved.minPrice !== undefined || saved.maxPrice !== undefined) setPrice(saved.minPrice || "", saved.maxPrice || "");
+          if (typeof saved.collection === "string") setCollection(saved.collection);
+          if (typeof saved.hideZero === "boolean") { state.hideZero = saved.hideZero; el.hideZero.checked = saved.hideZero; }
+          if (typeof saved.sort === "string") { state.sort = saved.sort; el.sortSelect.value = saved.sort; }
+          if (saved.view === "table" || saved.view === "grid") {
+            state.view = saved.view;
+            $("viewGrid").classList.toggle("active", state.view === "grid");
+            $("viewTable").classList.toggle("active", state.view === "table");
+            $("viewGrid").setAttribute("aria-pressed", state.view === "grid");
+            $("viewTable").setAttribute("aria-pressed", state.view === "table");
+          }
+        }
+      } catch (e) {}
+      try {
+        const draft = JSON.parse(safeSession.get("cps_custom_draft", "null"));
+        if (draft && typeof draft === "object") {
+          if (draft.name) $("customName").value = draft.name;
+          if (draft.price) $("customPrice").value = draft.price;
+          if (draft.qty) $("customQty").value = draft.qty;
+          if (draft.url) $("customUrl").value = draft.url;
+          if (draft.color) $("customColor").value = draft.color;
+        }
+      } catch (e) {}
+      ["customName", "customPrice", "customQty", "customUrl", "customColor"].forEach((id) => {
+        $(id).addEventListener("input", () => {
+          safeSession.set("cps_custom_draft", JSON.stringify({
+            name: $("customName").value, price: $("customPrice").value, qty: $("customQty").value,
+            url: $("customUrl").value, color: $("customColor").value,
+          }));
+        });
+      });
+
       renderCategories();
       updateShortlistBadge(false);
       render(true);
       onScroll();
 
-      if (!safeSession.get("cps_letter_seen", "")) openLetterModal();
-      else if (!safeSession.get("cps_guide_seen", "")) openModal("guideModal");
+      if (!safeStorage.get("cps_letter_seen", "")) openLetterModal();
+      else if (!safeStorage.get("cps_guide_seen", "")) openModal("guideModal");
 
       window.addEventListener("storage", (e) => {
         if (e.key === "cps_shortlist") {
