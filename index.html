@@ -1895,7 +1895,7 @@
       };
       const productColors = (p) => {
         const list = String(p.colors || "").split(",").map((x) => x.trim()).filter(Boolean);
-        return list.length ? list.map((n) => [n, colorHex(n)]) : COLORS;
+        return list.map((n) => [n, colorHex(n)]);
       };
       const buildPayload = (p, qty, color) => {
         const q = clampQty(qty);
@@ -1923,6 +1923,7 @@
         if (!p) return;
         const savedItem = state.shortlist.find((x) => x.id === p.id);
         const curColor = savedItem ? savedItem.color : "";
+        const pColors = productColors(p);
         $("modalBody").innerHTML = `
           <div class="p-head">
             ${smallThumb(p)}
@@ -1935,16 +1936,16 @@
           <div class="opt-row">
             <div>
               <label class="field-label" for="pickColor">Màu sắc</label>
-              <input id="pickColor" class="input" type="text" value="${esc(curColor)}" placeholder="VD: Đen, Bạc..." />
+              <input id="pickColor" class="input" type="text" value="${esc(curColor)}" placeholder="${pColors.length ? "Gõ trực tiếp hoặc chọn màu bên dưới..." : "Gõ trực tiếp màu sắc (nếu có)..."}" />
             </div>
             <div>
               <label class="field-label" for="pickQty">Số lượng</label>
               ${stepperHTML("pickQty", savedItem ? savedItem.qty : 1)}
             </div>
           </div>
-          <div class="color-chips">${productColors(p).map(([n, hex]) => `<button type="button" class="color-chip ${curColor.toLowerCase() === n.toLowerCase() ? "active" : ""}" data-color="${esc(n)}"><i style="background:${hex}"></i>${esc(n)}</button>`).join("")}</div>
+          ${pColors.length ? `<div class="color-chips">${pColors.map(([n, hex]) => `<button type="button" class="color-chip ${curColor.toLowerCase() === n.toLowerCase() ? "active" : ""}" data-color="${esc(n)}"><i style="background:${hex}"></i>${esc(n)}</button>`).join("")}</div>` : ""}
           <div class="modal-note" style="margin-top:8px;">
-            <strong>Ghi chú:</strong> Anh/chị vui lòng xem sản phẩm trực tiếp trong link để chọn màu sắc chính xác.${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">Xem link sản phẩm &nearr;</a>` : ""}
+            <strong>Ghi chú chọn màu:</strong> ${pColors.length ? `Bấm chọn màu gợi ý bên trên hoặc <strong>gõ trực tiếp</strong> màu mong muốn vào ô <em>Màu sắc</em>.` : `Sản phẩm chưa có nút màu gợi ý cố định — anh/chị hãy <strong>gõ trực tiếp</strong> màu mong muốn vào ô <em>Màu sắc</em> ở trên (nếu có).`} Anh/chị vui lòng xem sản phẩm trực tiếp trong link để chọn màu sắc chính xác.${p.url ? ` <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:700;text-decoration:underline;">Xem link sản phẩm &nearr;</a>` : ""}
           </div>
           <div class="total-line" id="pickTotalLine"><span>Tạm tính</span><strong id="pickTotal"></strong></div>
           <div class="summary-label">Nội dung sẽ được copy</div>
