@@ -5,4 +5,5 @@ window.CATALOG_CONFIG = {
   msFormUrl: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=V2MhQ4AhYUueJX_WdAa8tJrC6tdYU-pCsKPGcQgaVVtUM1FLVThJQ1ZPR0hOVksyQlpBVjYxT0xWMy4u",
   itEmail: "vint@bibica.com.vn",
   hideZeroPriceByDefault: true,
+  deadline: "2026-12-10T23:59:59+07:00",
 };
