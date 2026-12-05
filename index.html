@@ -1179,10 +1179,6 @@
           <p style="margin:0;">Chúc bạn luôn dồi dào sức khỏe, thật nhiều niềm vui và gặt hái thêm nhiều thành công rực rỡ cùng Bibica nhé!</p>
           <div class="letter-sign">Trân trọng,<br />Công ty Cổ phần Bibica</div>
         </div>
-        <div class="price-alert-box" style="margin-top:16px;text-align:left;font-size:14.5px;">
-          <span class="pa-ico" aria-hidden="true">📢</span>
-          <span>Giá trong web Bibica là giá niêm yết chưa bao gồm khuyến mãi, anh/chị vui lòng xem giá trong website có trong thông tin sản phẩm.</span>
-        </div>
         <div class="modal-actions" style="margin-top:18px;">
           <button id="openLetterBtn" class="btn btn-primary arrow-cta btn-shine" type="button">
             <span>Tiếp tục</span>
@@ -1191,6 +1187,29 @@
             </span>
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thông báo Giá niêm yết & Thị trường (Bắt buộc đồng ý) -->
+  <div id="marketNoticeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="marketNoticeTitle">
+    <div class="modal" tabindex="-1" style="max-width:560px;">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-header" style="margin-bottom:10px;">
+        <h3 id="marketNoticeTitle">📢 Lưu ý quan trọng về giá &amp; nguồn hàng</h3>
+      </div>
+      <div class="price-alert-box" style="margin-bottom:14px;">
+        <span class="pa-ico" aria-hidden="true">📢</span>
+        <span>Giá trong web Bibica là giá niêm yết chưa bao gồm khuyến mãi, anh/chị vui lòng xem giá trong website có trong thông tin sản phẩm.</span>
+      </div>
+      <div class="summary-box" style="background:#f8fafc;border:1px solid var(--border);font-family:inherit;font-size:13.5px;line-height:1.6;color:var(--text);margin:0 0 14px;">
+        <p style="margin:0 0 10px;"><strong>1. Vì sao giá đồ công nghệ năm nay tăng cao:</strong><br />
+        Nhu cầu hạ tầng AI toàn cầu tăng đột biến khiến các hãng chip ưu tiên sản xuất bộ nhớ máy chủ AI, làm nguồn cung RAM và bộ nhớ lưu trữ (DRAM/NAND) cho điện thoại, laptop khan hiếm và đẩy giá thành tăng cao.</p>
+        <p style="margin:0;"><strong>2. Lưu ý các mã Apple đời cũ:</strong><br />
+        Khi Apple ra mắt thế hệ mới, hãng thường <strong>ngưng sản xuất</strong> các dòng Pro/đời cũ (như iPhone 17 Pro/Pro Max...), nên hàng chính hãng trên thị trường có thể hết hàng hoặc chỉ còn số lượng ít tồn kho tại đại lý.</p>
+      </div>
+      <div class="modal-actions">
+        <button id="agreeMarketBtn" class="btn btn-primary btn-lg btn-block btn-shine" type="button" data-autofocus>Tôi đã đọc và đồng ý &rarr;</button>
       </div>
     </div>
   </div>
@@ -2348,7 +2367,8 @@
         safeStorage.set("cps_letter_seen", "1");
         closeModal("letterModal");
         $("confettiCanvas").style.display = "none";
-        if (!safeStorage.get("cps_guide_seen", "")) openModal("askWizardModal");
+        if (!safeStorage.get("cps_market_notice_seen", "")) openModal("marketNoticeModal");
+        else if (!safeStorage.get("cps_guide_seen", "")) openModal("askWizardModal");
       };
       $("openLetterBtn").onclick = continueFromLetter;
       dismissHandlers.letterModal = () => {
@@ -2357,6 +2377,13 @@
       };
       $("letterBtn").onclick = openLetterModal;
       $("bnLetter").onclick = openLetterModal;
+
+      dismissHandlers.marketNoticeModal = () => {};
+      $("agreeMarketBtn").onclick = () => {
+        safeStorage.set("cps_market_notice_seen", "1");
+        closeModal("marketNoticeModal");
+        if (!safeStorage.get("cps_guide_seen", "")) openModal("askWizardModal");
+      };
 
       const answerNo = () => { closeModal("askWizardModal"); openModal("guideModal"); };
       $("askYesBtn").onclick = () => { closeModal("askWizardModal"); openWizardModal(); };
@@ -2785,6 +2812,7 @@
       onScroll();
 
       if (!safeStorage.get("cps_letter_seen", "")) openLetterModal();
+      else if (!safeStorage.get("cps_market_notice_seen", "")) openModal("marketNoticeModal");
       else if (!safeStorage.get("cps_guide_seen", "")) openModal("guideModal");
 
       window.addEventListener("storage", (e) => {
