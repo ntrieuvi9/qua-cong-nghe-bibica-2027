@@ -1997,6 +1997,10 @@
               <div style="font-size:18px;font-weight:800;color:var(--primary);margin-top:2px;">${fmtVND(p.salePrice)}</div>
             </div>
           </div>
+          <div class="price-alert-box" style="margin-top:10px;padding:10px 12px;font-size:13px;">
+            <span class="pa-ico" aria-hidden="true" style="font-size:17px;">📢</span>
+            <span>Giá trong web Bibica là giá niêm yết chưa bao gồm khuyến mãi, anh/chị vui lòng xem giá trong website có trong thông tin sản phẩm.</span>
+          </div>
           <div class="opt-row">
             <div>
               <label class="field-label" for="pickColor">Màu sắc</label>
@@ -2096,6 +2100,10 @@
                   ${p.listPrice > p.salePrice ? `<span class="list-price">${fmtVND(p.listPrice)}</span>` : ""}
                 </div>
                 ${p.listPrice > p.salePrice ? `<div style="margin-top:4px;"><span class="save-tag">Tiết kiệm ${fmtVND(p.listPrice - p.salePrice)}</span></div>` : ""}
+              </div>
+              <div class="price-alert-box" style="margin:0 0 10px;padding:10px 12px;font-size:13px;">
+                <span class="pa-ico" aria-hidden="true" style="font-size:17px;">📢</span>
+                <span>Giá trong web Bibica là giá niêm yết chưa bao gồm khuyến mãi, anh/chị vui lòng xem giá trong website có trong thông tin sản phẩm.</span>
               </div>
               ${p.colors ? `<div style="font-size:12.5px;color:var(--text);margin-bottom:8px;"><strong>Màu sắc:</strong> ${esc(p.colors)}</div>` : ""}
               ${p.note ? `<div class="summary-box" style="margin:0 0 10px;background:#fffbeb;border-color:#fde68a;color:#78350f;font-family:inherit;font-size:12px;max-height:110px;overflow:auto;white-space:pre-line;">${esc(p.note)}</div>` : ""}
