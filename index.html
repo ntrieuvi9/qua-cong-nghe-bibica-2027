@@ -154,6 +154,18 @@
     @keyframes cartShake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
     .lbl-short, .lbl-md-short { display: none; }
 
+    /* ---------- Price disclaimer banner ---------- */
+    .top-price-alert { max-width: 1400px; margin: 14px auto 0; padding: 0 20px; }
+    .price-alert-box {
+      background: linear-gradient(135deg, #fff7ed, #fef2f2);
+      border: 1.5px solid #fca5a5; border-left: 5px solid var(--primary);
+      border-radius: 14px; padding: 13px 18px;
+      color: #7f1d1d; font-size: 15.5px; font-weight: 700; line-height: 1.5;
+      box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 10px;
+    }
+    .price-alert-box .pa-ico { font-size: 20px; flex-shrink: 0; }
+    @media (max-width: 560px) { .price-alert-box { font-size: 14px; padding: 11px 14px; } }
+
     /* ---------- Hero ---------- */
     .hero-strip { max-width: 1400px; margin: 18px auto 0; padding: 0 20px; }
     .hero-card {
@@ -869,6 +881,13 @@
     </div>
   </header>
 
+  <section class="top-price-alert" aria-label="Lưu ý về giá sản phẩm">
+    <div class="price-alert-box">
+      <span class="pa-ico" aria-hidden="true">📢</span>
+      <span>Giá trong web Bibica là giá niêm yết chưa bao gồm khuyến mãi, anh/chị vui lòng xem giá trong website có trong thông tin sản phẩm.</span>
+    </div>
+  </section>
+
   <section class="hero-strip">
     <div class="hero-card">
       <div class="hero-deco" aria-hidden="true">
@@ -1158,6 +1177,10 @@
           <p>Cảm ơn bạn thật nhiều vì những nỗ lực, tâm huyết và sự đồng hành tuyệt vời trong suốt thời gian qua. Bibica đã chuẩn bị danh mục quà tặng công nghệ đa dạng để bạn tự do lựa chọn những sản phẩm mình yêu thích và hữu ích nhất cho công việc lẫn cuộc sống.</p>
           <p style="margin:0;">Chúc bạn luôn dồi dào sức khỏe, thật nhiều niềm vui và gặt hái thêm nhiều thành công rực rỡ cùng Bibica nhé!</p>
           <div class="letter-sign">Trân trọng,<br />Công ty Cổ phần Bibica</div>
+        </div>
+        <div class="price-alert-box" style="margin-top:16px;text-align:left;font-size:14.5px;">
+          <span class="pa-ico" aria-hidden="true">📢</span>
+          <span>Giá trong web Bibica là giá niêm yết chưa bao gồm khuyến mãi, anh/chị vui lòng xem giá trong website có trong thông tin sản phẩm.</span>
         </div>
         <div class="modal-actions" style="margin-top:18px;">
           <button id="openLetterBtn" class="btn btn-primary arrow-cta btn-shine" type="button">
