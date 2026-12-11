@@ -210,37 +210,6 @@
     .btn-hero-ghost { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .4); }
     .btn-hero-ghost:hover { background: rgba(255, 255, 255, .22); border-color: #fff; color: #fff; }
     .mobile-only { display: none !important; }
-    .countdown-pill {
-      background: #fffbeb; border-color: #fcd34d; color: #92400e;
-      font-variant-numeric: tabular-nums; white-space: nowrap;
-    }
-    .countdown-pill:hover { background: #fef3c7; border-color: #f59e0b; }
-    .countdown-pill.expired { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
-    .hero-countdown {
-      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      margin-top: 14px; padding: 9px 14px; border-radius: 14px;
-      background: rgba(15, 23, 42, .28); border: 1px solid rgba(255, 255, 255, .25);
-      color: #fff; font-size: 13px; backdrop-filter: blur(8px); cursor: pointer;
-    }
-    .hero-countdown strong { font-variant-numeric: tabular-nums; color: #fde047; font-size: 14px; }
-    .hero-countdown.expired { background: rgba(15, 23, 42, .55); border-color: #fca5a5; }
-    .hero-countdown.expired strong { color: #fecaca; }
-    body.selection-closed [data-pick],
-    body.selection-closed [data-save],
-    body.selection-closed #customProductBtn,
-    body.selection-closed #heroCustomBtn,
-    body.selection-closed #qvPickBtn,
-    body.selection-closed #qvSaveBtn,
-    body.selection-closed #copyAndOpenForm,
-    body.selection-closed #sendAllFormBtn,
-    body.selection-closed #customSubmitForm,
-    body.selection-closed #outlookBtn,
-    body.selection-closed #emailAllSavedBtn,
-    body.selection-closed #customOutlook,
-    body.selection-closed [data-wpick],
-    body.selection-closed [data-wsave] {
-      opacity: .52; cursor: not-allowed;
-    }
 
     /* ---------- Collections ---------- */
     .collections-bar {
@@ -857,9 +826,6 @@
         <button id="clearSearch" class="search-clear" type="button" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">&times;</button>
       </div>
       <div class="topbar-actions">
-        <button id="countdownBtn" class="btn countdown-pill" type="button" title="Thời gian chọn quà còn lại đến hết 10/12/2026">
-          ⏳ <span id="countdownTop">--</span>
-        </button>
         <button id="letterBtn" class="btn" type="button" title="Lá thư chúc mừng">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
           <span class="hide-lg">Lá thư</span>
@@ -905,11 +871,6 @@
           <div class="hero-stat"><strong data-count="0" id="statCats">0</strong><span>danh mục</span></div>
           <div class="hero-stat"><strong data-count="0" id="statBrands">0</strong><span>thương hiệu</span></div>
         </div>
-        <button id="heroCountdown" class="hero-countdown" type="button" title="Hạn chót đăng ký chọn quà: hết ngày 10/12/2026">
-          <span>⏳ Thời gian chọn quà còn lại:</span>
-          <strong id="countdownHero">--</strong>
-          <span style="opacity:.82;font-size:12px;">(Hết 10/12/2026)</span>
-        </button>
       </div>
       <div class="hero-actions">
         <button id="heroWizardBtn" class="btn btn-hero-main btn-shine" type="button">
@@ -1393,8 +1354,6 @@
       if (cfg.subtitle) $("appSubtitle").textContent = cfg.subtitle;
       const FORM_URL = cfg.msFormUrl || "https://forms.office.com/";
       const IT_EMAIL = cfg.itEmail || "";
-      const DEADLINE_MS = Date.parse(cfg.deadline || "2026-12-10T23:59:59+07:00");
-      const isSelectionClosed = () => !isNaN(DEADLINE_MS) && Date.now() > DEADLINE_MS;
 
       /* ---------- Helpers ---------- */
       const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -2758,53 +2717,6 @@
           }));
         });
       });
-
-      /* ---------- Countdown & deadline lock ---------- */
-      const pad2 = (n) => String(n).padStart(2, "0");
-      function formatRemaining(ms) {
-        const totalSec = Math.max(0, Math.floor(ms / 1000));
-        const d = Math.floor(totalSec / 86400);
-        const h = Math.floor((totalSec % 86400) / 3600);
-        const m = Math.floor((totalSec % 3600) / 60);
-        const s = totalSec % 60;
-        return {
-          short: d > 0 ? `${d} ngày ${pad2(h)}:${pad2(m)}:${pad2(s)}` : `${pad2(h)}:${pad2(m)}:${pad2(s)}`,
-          long: `${d > 0 ? d + " ngày " : ""}${pad2(h)} giờ ${pad2(m)} phút ${pad2(s)} giây`,
-        };
-      }
-      function updateCountdown() {
-        const diff = DEADLINE_MS - Date.now();
-        const closed = diff <= 0;
-        document.body.classList.toggle("selection-closed", closed);
-        const topBtn = $("countdownBtn"), heroBox = $("heroCountdown");
-        if (closed) {
-          if (topBtn) { topBtn.classList.add("expired"); topBtn.innerHTML = "⛔ <span>Hết hạn chọn quà</span>"; }
-          if (heroBox) { heroBox.classList.add("expired"); heroBox.innerHTML = "<span>⛔ <strong>Đã hết thời gian chọn quà</strong> (hạn chót: 23:59 ngày 10/12/2026)</span>"; }
-          return false;
-        }
-        const t = formatRemaining(diff);
-        if (topBtn) { topBtn.classList.remove("expired"); $("countdownTop").textContent = t.short; }
-        if (heroBox) { heroBox.classList.remove("expired"); $("countdownHero").textContent = t.long; }
-        return true;
-      }
-      const onCountdownClick = () => {
-        if (isSelectionClosed()) showToast("Đã hết thời gian đăng ký chọn quà (hạn chót 10/12/2026). Vui lòng liên hệ IT.", "warn");
-        else showToast(`Còn ${formatRemaining(DEADLINE_MS - Date.now()).long} để chọn quà (đến hết 10/12/2026).`);
-      };
-      if ($("countdownBtn")) $("countdownBtn").onclick = onCountdownClick;
-      if ($("heroCountdown")) $("heroCountdown").onclick = onCountdownClick;
-      if (updateCountdown()) {
-        const cdTimer = setInterval(() => { if (!updateCountdown()) clearInterval(cdTimer); }, 1000);
-      }
-      document.addEventListener("click", (e) => {
-        if (!isSelectionClosed()) return;
-        const blocked = e.target.closest("[data-pick], [data-save], #customProductBtn, #heroCustomBtn, #qvPickBtn, #qvSaveBtn, #copyAndOpenForm, #sendAllFormBtn, #customSubmitForm, #outlookBtn, #emailAllSavedBtn, #customOutlook, [data-wpick], [data-wsave]");
-        if (blocked) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          showToast("Đã hết thời gian chọn quà (hết ngày 10/12/2026). Không thể đăng ký thêm.", "warn");
-        }
-      }, true);
 
       renderCategories();
       updateShortlistBadge(false);
